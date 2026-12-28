@@ -1,29 +1,31 @@
-# Veyra 2.1 Beta
+# فيرا الذهبي 3.4 | Veyra
 
-تنزيل وسائط يوتيوب المصرح بها بواجهة عربية مجانية، بلا إعلانات أو حساب داخل التطبيق.
+برنامج مجاني لتنزيل الفيديو والصوت على لينكس بواجهة عربية وبدون إعلانات. اختر الجودة ومجلد الحفظ من نافذة البرنامج.
 
-| النظام | التحميل المباشر |
-| --- | --- |
-| Android 11+ · ARM64 | [Veyra-2.1.apk](https://github.com/hamdihajiali3-cell/Veyra/releases/download/v2.1.0-beta/Veyra-2.1.apk) |
-| Linux | [Veyra-Linux-2.1.zip](https://github.com/hamdihajiali3-cell/Veyra/releases/download/v2.1.0-beta/Veyra-Linux-2.1.zip) |
+**[تنزيل فيرا الذهبي لنظام لينكس](https://github.com/hamdihajiali3-cell/Veyra/releases/download/v3.4.0/Veyra-Desktop-3.4.deb)** · [ملف التحقق SHA-256](https://github.com/hamdihajiali3-cell/Veyra/releases/download/v3.4.0/Veyra-Desktop-3.4.sha256) · [تفاصيل الإصدار](https://github.com/hamdihajiali3-cell/Veyra/releases/tag/v3.4.0)
 
-[SHA256SUMS.txt](https://github.com/hamdihajiali3-cell/Veyra/releases/download/v2.1.0-beta/SHA256SUMS.txt) · [Release notes](../../releases/tag/v2.1.0-beta)
+## التثبيت والتحديث
 
-## التشغيل
+أغلق البرنامج بعد انتهاء التنزيلات. نزّل الحزمة وملف التحقق إلى نفس المجلد ثم افتح الطرفية فيه ونفّذ
 
-على أندرويد افتح ملف APK واترك التطبيق مفتوحاً أثناء التحميل. ستجد الملفات في Download/Veyra.
+```bash
+sha256sum -c Veyra-Desktop-3.4.sha256 && sudo apt install ./Veyra-Desktop-3.4.deb
+```
 
-على لينكس فك الضغط وافتح الطرفية داخل مجلد Veyra وشغّل `bash start.sh`. يلزم Node.js 22+ وPython 3.10+ وFFmpeg وffprobe ومتصفح. يُحفظ الناتج في Downloads/Veyra. لتشغيل الاختبارات المحلية استخدم `node test.mjs`.
+افتح **Veyra Desktop** من قائمة التطبيقات. تحتاج الحزمة إلى نظام يدعم APT وNode.js 22 أو أحدث وPython 3.10 أو أحدث. يتولى APT تثبيت المتطلبات المتاحة في مستودعات نظامك.
 
-## حدود التجربة
+## استخدام البرنامج
 
-- MP4 حتى 8K حسب المصدر والتوافق أو MP3 حتى 320 kbps. التحويل لا يرفع جودة المصدر.
-- فحص ClamAV على لينكس يحتاج تثبيتاً وقاعدة تواقيع محدّثة. أندرويد يتحقق من نوع الوسائط فقط.
-- اقتراح الجودة يعمل بكلمات مفتاحية. يمكن ربط نسخة لينكس بنموذج نصي محلي عبر Ollama. لا تتضمن الحزم أوزان نموذج.
-- لم تُختبر هذه النسخة على جهاز أندرويد فعلي أو بتنزيل مباشر من يوتيوب. استخدمها فقط لمحتوى تملك حق تنزيله.
+- الصق رابط فيديو مدعوم واختر MP4 حتى 8K حسب المصدر، أو MP3 حتى 320 كيلوبت بالثانية.
+- لحفظ ملف فيديو بصيغته الأصلية، الصق رابط HTTPS مباشرًا. لاختيار ملف متاح من صفحة Internet Archive اضغط «ملفات الفيلم».
+- اختر مجلد الحفظ واضغط «بدء التنزيل». استخدم فقط المحتوى المصرّح لك بتنزيله. قد تتطلب بعض المنصات تحققاً أو تقيّد التنزيل.
+- يحتاج فحص ClamAV إلى قاعدة توقيعات محدّثة. يفحص البرنامج الملفات من 2 GiB على أجزاء، وقد يفوّت ذلك بعض التهديدات.
+- مساعد الجودة المحلي اختياري. نموذج Ollama منفصل عن الحزمة.
 
-## Components
+## أندرويد
 
-[yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [youtubedl-android](https://github.com/yausername/youtubedl-android)
+[تنزيل أندرويد 2.1 التجريبي](https://github.com/hamdihajiali3-cell/Veyra/releases/download/v2.1.0-beta/Veyra-2.1.apk) لأجهزة ARM64 بنظام Android 11 أو أحدث. الإصدار 3.4 مخصّص للينكس فقط.
 
-Use the APK or Linux ZIP above. GitHub's automatic source archives are not installation packages.
+## المكوّنات
+
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [ClamAV](https://www.clamav.net/) · [Ollama](https://ollama.com/)
